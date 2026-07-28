@@ -3,7 +3,9 @@
 A lean, AI-friendly "hello world" skeleton for the company. It runs on your laptop in one command
 and deploys to a public URL with zero config. This is the base we ship everything else on top of.
 
-**Live deploy:** _(added after first deploy — see the AGU-2 issue comment for the URL)_
+**Live deploy:** https://agusgugliu.github.io/onboarding/ (auto-published from `main`)
+
+**Repo:** https://github.com/agusgugliu/onboarding
 
 ---
 
@@ -52,13 +54,24 @@ npm run typecheck  # TypeScript check, no compile output
 
 ## Deploy
 
-The hosted target is **Vercel**. Two ways to ship:
+Two paths, so we ship continuously from day one:
 
-1. **Automatic (recommended):** connect this GitHub repo to a Vercel project once. After that, every
-   push to `main` deploys to production and every PR gets a preview URL. No extra steps.
-2. **Manual:** `npx vercel` (preview) or `npx vercel --prod` (production) from your machine.
+### 1. GitHub Pages — live now, zero setup (current hosted target)
 
-There is nothing to configure — Vercel detects Next.js automatically.
+Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds a **static export** of
+the site and publishes it to **https://agusgugliu.github.io/onboarding/**. It uses only the repo's
+own token — no external accounts or secrets. This is the always-on public link the CEO can open.
+
+Because Pages serves static files, the dynamic `/api/echo` route is excluded from that build (it
+still runs locally and on Vercel). `/api/health` is exported as a static JSON file and works on the
+live URL.
+
+### 2. Vercel — full dynamic app, one-time connect (recommended for the product)
+
+For the real product we'll want the dynamic server (live API routes, previews per PR). Connect this
+GitHub repo to a Vercel project once in the Vercel dashboard; after that every push to `main` deploys
+to production and every PR gets a preview URL. Or run `npx vercel --prod` from your machine. Vercel
+auto-detects Next.js — nothing to configure.
 
 ---
 

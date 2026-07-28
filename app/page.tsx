@@ -1,3 +1,7 @@
+// Prefix for links so they resolve under a GitHub Pages sub-path when the site
+// is statically exported. Empty for local dev and Vercel (served at root).
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function Home() {
   return (
     <main
@@ -30,7 +34,7 @@ export default function Home() {
       </p>
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
         <a
-          href="/api/health"
+          href={`${BASE}/api/health`}
           style={{
             padding: "0.6rem 1rem",
             borderRadius: "0.5rem",
@@ -42,20 +46,11 @@ export default function Home() {
         >
           GET /api/health
         </a>
-        <a
-          href="/api/echo?message=hi"
-          style={{
-            padding: "0.6rem 1rem",
-            borderRadius: "0.5rem",
-            background: "#1a1f2b",
-            color: "#e6e8ee",
-            textDecoration: "none",
-            border: "1px solid #2a3140",
-          }}
-        >
-          GET /api/echo
-        </a>
       </div>
+      <p style={{ color: "#7f8798", fontSize: "0.85rem", margin: 0 }}>
+        Dynamic API seam (run locally or on Vercel):{" "}
+        <code>curl &quot;localhost:3000/api/echo?message=hi&quot;</code>
+      </p>
     </main>
   );
 }
