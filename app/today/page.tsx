@@ -10,6 +10,9 @@ function db() {
   );
 }
 
+// Always render live status, never a build-time snapshot.
+export const dynamic = "force-dynamic";
+
 const SHIPPED_WINDOW_DAYS = 2;
 
 export default async function TodayPage() {
@@ -42,7 +45,7 @@ export default async function TodayPage() {
         {moving.map((i) => <ItemRow key={i.id} item={i} />)}
       </Section>
 
-      <Section title="⏳ Stale (no update {STALE_ITEM_DAYS}+ days)" count={stale.length} emptyMsg="Nothing stale.">
+      <Section title={`⏳ Stale (no update ${STALE_ITEM_DAYS}+ days)`} count={stale.length} emptyMsg="Nothing stale.">
         {stale.map((i) => (
           <ItemRow key={i.id} item={i} detail={`Last updated ${Math.floor((Date.now() - new Date(i.updated_at).getTime()) / 86400000)}d ago`} />
         ))}

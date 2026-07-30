@@ -3,7 +3,7 @@
 A lean, AI-friendly "hello world" skeleton for the company. It runs on your laptop in one command
 and deploys to a public URL with zero config. This is the base we ship everything else on top of.
 
-**Live deploy:** https://agusgugliu.github.io/onboarding/ (auto-published from `main`)
+**Live deploy:** _Vercel connect pending — see [Deploy](#deploy). The tracker is a dynamic app (Server Actions + Supabase) and cannot run on GitHub Pages._
 
 **Repo:** https://github.com/agusgugliu/onboarding
 
@@ -54,24 +54,23 @@ npm run typecheck  # TypeScript check, no compile output
 
 ## Deploy
 
-Two paths, so we ship continuously from day one:
+**Host: Vercel.** The tracker uses Next.js Server Actions and dynamic routes (`/items/[id]`,
+`/docs/[id]`), so it needs a Node server. GitHub Pages (static export) **cannot** serve it — that
+path has been removed. See [`DEPLOY.md`](./DEPLOY.md) for the full one-time setup.
 
-### 1. GitHub Pages — live now, zero setup (current hosted target)
+**One-time connect (≈2 min, CEO or engineer):**
 
-Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds a **static export** of
-the site and publishes it to **https://agusgugliu.github.io/onboarding/**. It uses only the repo's
-own token — no external accounts or secrets. This is the always-on public link the CEO can open.
+1. Vercel dashboard → **Add New → Project** → import `agusgugliu/onboarding`.
+2. Framework autodetects as **Next.js** — no build config needed.
+3. Add two Environment Variables (values are the public Supabase URL + anon key, already in
+   `.env.local`):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. **Deploy.** After that, every push to the connected branch ships automatically and every PR gets
+   a preview URL.
 
-Because Pages serves static files, the dynamic `/api/echo` route is excluded from that build (it
-still runs locally and on Vercel). `/api/health` is exported as a static JSON file and works on the
-live URL.
-
-### 2. Vercel — full dynamic app, one-time connect (recommended for the product)
-
-For the real product we'll want the dynamic server (live API routes, previews per PR). Connect this
-GitHub repo to a Vercel project once in the Vercel dashboard; after that every push to `main` deploys
-to production and every PR gets a preview URL. Or run `npx vercel --prod` from your machine. Vercel
-auto-detects Next.js — nothing to configure.
+Locally you can also run `npx vercel --prod`. Vercel auto-detects Next.js — nothing else to
+configure.
 
 ---
 

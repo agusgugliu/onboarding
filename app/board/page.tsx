@@ -11,6 +11,9 @@ function db() {
   );
 }
 
+// The board must always reflect live status, never a build-time snapshot.
+export const dynamic = "force-dynamic";
+
 const STATUS_ORDER: Status[] = ["blocked", "in_progress", "todo", "done"];
 
 const STATUS_LABELS: Record<Status, string> = {
